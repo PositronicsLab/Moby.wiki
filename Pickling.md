@@ -1,10 +1,10 @@
-# Pickling
+## Pickling
 Pickling (also known as serialization) is saving the state of the simulation for later resumption (possibly under different controls)
 
-## Pickling from *moby-driver*
+### Pickling from *moby-driver*
 * -w=x option pickles the simulation every x iterations
 
-## Pickling from your code
+### Pickling from your code
 * Call XMLWriter::serialize_to_xml("filename", objects) where objects is a list of objects of type Base to serialize. In general, the only object you need to serialize is a pointer to the simulation (all objects it refers to are automatically serialized as well).
 
 [[Wiki home|Home]]
