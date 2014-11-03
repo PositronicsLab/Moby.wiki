@@ -1,0 +1,4 @@
+* General layout of Moby's XML files (Use XML files under /example path as examples)
+* Specific documentation for primitives (SpherePrimitive, BoxPrimitive, TriangleMeshPrimitive, CylinderPrimitive, ConePrimitive, HeightmapPrimitive, PlanePrimitive); RigidBody; RCArticulatedBody; GravityForce; joints (FixedJoint, PrismaticJoint, RevoluteJoint, SphericalJoint, UniversalJoint); integrators (BulirschStoerIntegrator, EulerIntegrator, Rosenbrock4Integrator, RungeKuttaFehlbergIntegrator, RungeKuttaImplicitIntegrator, RungeKuttaIntegrator); and simulators (Simulator; EventDrivenSimulator). Use XML files under /example path as examples, scour   load_from_xml()/save_to_xml() in various .cpp files (e.g., src/RungeKuttaImplicitIntegrator), and don't forget to examine parent classes!
+
+[[Wiki home|https://github.com/PositronicsLab/Moby/wiki/Home]]
