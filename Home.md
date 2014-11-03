@@ -6,6 +6,8 @@ Index of pages in this wiki:
 
 [[Running a simulation|Running-simulations]]
 
+[[Creating a plugin|Plugins]]
+
 [[Rendering videos|Rendering-videos]]
 
 [[Logging/debugging|Logging]]
