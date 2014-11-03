@@ -1,3 +1,4 @@
+### Running simulations with _moby-driver_
 * Easiest way to run a simulation is to setup the scenario using an [[XML file|XML-format]] and control the simulation using plugins (see [[Plugins|Plugins]])
 * syntax of moby-driver: see example/driver.cpp and discuss options:
     - **-r** (render to 3D display)
@@ -16,6 +17,8 @@
     - **-y** (picks the filename extension for rendering videos, default=".osg", see [[Rendering videos|Rendering-videos]])
     - **-vcp** (enable contact point visualization)
 
-
+### Observing the simulation
+* simulation can be observed from rendering, either online (timing is not consistent) or in batch (timing is consistent, but requires post-processing step- see [[Rendering videos|Rendering-videos]])
+* simulation can be observed through data, either by Moby's logging process (see [[Logging|Logging]]) or using a plugin to output state information
 
 [[Wiki home|Home]]
