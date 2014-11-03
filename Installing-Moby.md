@@ -1,11 +1,11 @@
-# Dependencies
+## Dependencies
 
-## Architecture
+### Architecture
 * Linux is the officially supported OS.
 * Works on OS X.
 * Unsupported on Windows (and, anecdotally is difficulty to install)
 
-## Required packages
+### Required packages
 * cmake
 All remaining packages should be development versions.
 * qhull 
