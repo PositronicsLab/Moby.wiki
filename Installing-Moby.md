@@ -15,6 +15,8 @@ All remaining packages should be development versions.
 * openscenegraph
 * boost
 
+## Recommended packages
+* boost odeint
 
 # Installing __Moby__ from source
 * standard CMake process
