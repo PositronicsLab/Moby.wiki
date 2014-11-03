@@ -1,1 +1,21 @@
+* Easiest way to run a simulation is to setup the scenario using an [[XML file|XML-format]] and control the simulation using plugins (see [[Plugins|Plugins]])
+* syntax of moby-driver: see example/driver.cpp and discuss options:
+    - **-r** (render to 3D display)
+    - **-os** (output stats)
+    - **-oi** (output iteration number) 
+    - **-w** (pickles the simulation, see [[Pickling|Pickling]])
+    - **-v** (see [[Rendering videos|Rendering-videos]])
+    - **-s** (nominal simulation step size > 0)
+    - **-l** (logging data, see [[Logging|Logging]])
+    - **-lf** (logging filename, default=stderr, see [[Logging|Logging]])
+    - **-lp** (logging iteration stop, see [[Logging|Logging]])
+    - **-lt** (logging iteration start, see [[Logging|Logging]])
+    - **-mi** (iteration to stop simulating)
+    - **-mt** (virtual time to stop simulation)
+    - **-p** (loads a plugin, see [[Plugins|Plugins]])
+    - **-y** (picks the filename extension for rendering videos, default=".osg", see [[Rendering videos|Rendering-videos]])
+    - **-vcp** (enable contact point visualization)
+
+
+
 [[Wiki home|Home]]
