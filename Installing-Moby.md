@@ -22,6 +22,11 @@ All remaining packages should be development versions.
 * standard CMake process
 
 # Installing __Moby__ on Debian/Ubuntu from binaries
-* fill me in
+* add ppa jhshannon17/moby to your software sources, update, and install moby
+'''
+    $ sudo add-apt-repository ppa:jhshannon17/moby
+    $ sudo apt-get update
+    $ sudo apt-get install moby
+'''
 
 [[Wiki home|Home]]
