@@ -19,7 +19,13 @@ All remaining packages should be development versions.
 * boost odeint
 
 # Installing __Moby__ from source
-* standard CMake process
+* Standard CMake process
+* In base directory:
+```
+~/path_to_Moby/Moby $ cmake .
+~/path_to_Moby/Moby $ make
+~/path_to_Moby/Moby $ sudo make install
+```
 
 # Installing __Moby__ on Debian/Ubuntu from binaries
 * add ppa jhshannon17/moby to your software sources, update, and install moby
