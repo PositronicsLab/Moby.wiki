@@ -1,6 +1,8 @@
 ### Running simulations with _moby-driver_
 * Easiest way to run a simulation is to setup the scenario using an [[XML file|XML-format]] and control the simulation using plugins (see [[Plugins|Plugins]])
-* syntax of moby-driver: see example/driver.cpp and discuss options:
+* Syntax of moby-driver:                                                           
+``` $ moby-driver [options] <XML file>```                                          
+* Options
     - **-r** (render to 3D display)
     - **-os** (output stats)
     - **-oi** (output iteration number) 
