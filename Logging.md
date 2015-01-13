@@ -15,7 +15,7 @@
 
     Note that numbers can be _or_'d together to log multiple data sources. For example -l=7 will log general simulator data, unilateral constraint solving data, and multi-body dynamics data.
 * -lt=x (where x is a natural number) starts logging at a particular simulation iteration (x).
-* -lt=p (where x is a natural number) stops logging at a particular simulation iteration (x).
+* -lp=x (where x is a natural number) stops logging at a particular simulation iteration (x).
 
 ### Turning on logging from code
 * setting the logging type (see driver.cpp line 172)
