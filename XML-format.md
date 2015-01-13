@@ -16,8 +16,7 @@
 ```
 
 ### Primitives
-* Primitives that are available to add to a simulation include Sphere, Box, Triang\
-leMesh, Cylinder, Cone, Heightmap, Plane
+* Primitives that are available to add to a simulation include Sphere, Box, TriangleMesh, Cylinder, Cone, Heightmap, Plane
 * Syntax for each primitive:
 ```
 <MOBY>
@@ -32,15 +31,13 @@ leMesh, Cylinder, Cone, Heightmap, Plane
 ```
 
 ### RigidBody
-* Add a RigidBody to the simulation and link it to a primitive through visualizati\
-on-id
+* Add a RigidBody to the simulation and link it to a primitive through visualization-id
 * Add CollisionGeometry or InertiaFromPrimitive through your primitive's id
 ```
 <MOBY>
   <Sphere id="s1" radius=".5" density="1.0" />
 
-  <RigidBody id="sphere" enabled="true" position="0 .5000 0" visualization-id="s1"\
- linear-velocity="1 0 0" angular-velocity="1 2 3">
+  <RigidBody id="sphere" enabled="true" position="0 .5000 0" visualization-id="s1" linear-velocity="1 0 0" angular-velocity="1 2 3">
     <InertiaFromPrimitive primitive-id="s1" />
     <CollisionGeometry primitive-id="s1" />
   </RigidBody>
@@ -58,9 +55,7 @@ on-id
 ### Joints
 
 ### Integrators
-* Integrators available include BulirschStoerIntegrator, EulerIntegrator, Rosenbro\
-ck4Integrator, RungeKuttaFehlbergIntegrator, RungeKuttaImplicitIntegrator, RungeKu\
-ttaIntegrator
+* Integrators available include BulirschStoerIntegrator, EulerIntegrator, Rosenbrock4Integrator, RungeKuttaFehlbergIntegrator, RungeKuttaImplicitIntegrator, RungeKuttaIntegrator
 * Syntax:
 ```
 <MOBY>
@@ -74,16 +69,14 @@ ttaIntegrator
 ```
 
 ### Simulators
-* When setting up the simulator, link your rigid bodies to a DynamicBody through t\
-heir id, then you can add contact parameters between objects
+* When setting up the simulator, link your rigid bodies to a DynamicBody through their id, then you can add contact parameters between objects
 ```
 <MOBY>
   <EventDrivenSimulator id="simulator" integrator-id="rk4" Euler-step="0">
     <DynamicBody dynamic-body-id="sphere" />
     <DynamicBody dynamic-body-id="ground" />
     <RecurrentForce recurrent-force-id="gravity"  />
-    <ContactParameters object1-id="ground" object2-id="sphere" epsilon="0" mu-c\
-oulomb="10" mu-viscous="0" friction-cone-edges="8" />
+    <ContactParameters object1-id="ground" object2-id="sphere" epsilon="0" mu-coulomb="10" mu-viscous="0" friction-cone-edges="8" />
   </EventDrivenSimulator>
 </MOBY>
 ```
