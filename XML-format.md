@@ -30,6 +30,12 @@
 </MOBY>
 ```
 
+### GravityForce
+* To add a gravity force:
+```
+<GravityForce id="" accel="0 -9.81 0" />
+```
+
 ### RigidBody
 * Add a RigidBody to the simulation and link it to a primitive through visualization-id
 * Add CollisionGeometry or InertiaFromPrimitive through your primitive's id
@@ -45,15 +51,58 @@
 ```
 
 ### RCArticulatedBody
-
-### GravityForce
-* To add a gravity force:
+* Add RCArticulatedBody with
 ```
-<GravityForce id="" accel="0 -9.81 0" />
+<RCArticulatedBody id="" floating-base="false" fdyn-algorithm="crb" fdyn-algorithm-frame="link" rotate="0.0 0.05 0.0" translate="0.45,0,0" >
+</RCArticulatedBody>
+```
+* Construct by adding Rigid Bodies, Joints within
+```
+<RCArticulatedBody id="" floating-base="false" fdyn-algorithm="crb" fdyn-algorithm-frame="link" rotate="0.0 0.05 0.0" translate="0.45,0,0" >
+  <RigidBody id="BASE" color="0 0 0 0" position="0 0 -0.02" angular-velocity="0 0 0" linear-velocity="0 0 0" visualization-id="base" compliant="false">
+  </RigidBody>
+
+  <PrismaticJoint id="shaker" location="0 0 0" inboard-link-id="BASE" outboard-link-id="SLIDE1" axis="1 0 0"/>
+
+  <!-- the body -->
+  <RigidBody id="SLIDE1" color="0 0 0 0" position="0 0 0" angular-velocity="0 0 0" linear-velocity="0 0 0" visualization-id="slide1-viz" compliant="false">
+    <CollisionGeometry primitive-id="slide1" />
+    <InertiaFromPrimitive primitive-id="slide1-viz" />
+  </RigidBody>
+  <FixedJoint id="fj1" location="0 0 0" inboard-link-id="SLIDE1" outboard-link-id="SLIDE2" />
+  
+  <RigidBody id="SLIDE2" color="0 0.5 0 1" position="0 0.055 0.01" angular-velocity="0 0 0" linear-velocity="0 0 0" visualization-id="slide2-viz" compliant="false">
+    <CollisionGeometry primitive-id="slide2" />
+    <InertiaFromPrimitive primitive-id="slide2-viz" />
+  </RigidBody>
+  <!-- ... -->
+  <!-- full example Moby/example/parts-feeder/feeder.xml -->
+</RCArticulatedBody>
 ```
 
 ### Joints
-
+* Available joints are FixedJoint, PrismaticJoint, RevoluteJoint, SphericalJoint, UniversalJoint
+* Add a joint between two Rigid Bodies by specifying the joint's inboard-link-id and outboard-link-id
+```
+  <RigidBody id="SLIDE1" color="0 0 0 0" position="0 0 0" angular-velocity="0 0 0" linear-velocity="0 0 0" visualization-id="slide1-viz" compliant="false">
+    <CollisionGeometry primitive-id="slide1" />
+    <InertiaFromPrimitive primitive-id="slide1-viz" />
+  </RigidBody>
+  <FixedJoint id="fj1" location="0 0 0" inboard-link-id="SLIDE1" outboard-link-id="SLIDE2" />
+  
+  <RigidBody id="SLIDE2" color="0 0.5 0 1" position="0 0.055 0.01" angular-velocity="0 0 0" linear-velocity="0 0 0" visualization-id="slide2-viz" compliant="false">
+    <CollisionGeometry primitive-id="slide2" />
+    <InertiaFromPrimitive primitive-id="slide2-viz" />
+  </RigidBody>
+```
+*Example syntax for each joint type:
+```
+<FixedJoint id="" location="0 0 0" inboard-link-id="" outboard-link-id="" />
+<PrismaticJoint id="" location="0 0 0" inboard-link-id="" outboard-link-id="" axis="1 0 0" />
+<RevoluteJoint id="" q="1.5708" q-tare="-1.5708" qd="0" location="0 0 0" inboard-link-id="base" outboard-link-id="l1" max-forces="10000" lower-limits="-3.14" upper-limits="3.14" coulomb-friction-coeff="0" viscous-friction-coeff="0" restitution-coeff="1" axis="0 0 1" />
+SphericalJoint
+UniversalJoint
+```
 ### Integrators
 * Integrators available include BulirschStoerIntegrator, EulerIntegrator, Rosenbrock4Integrator, RungeKuttaFehlbergIntegrator, RungeKuttaImplicitIntegrator, RungeKuttaIntegrator
 * Syntax:
