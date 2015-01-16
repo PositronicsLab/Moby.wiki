@@ -3,6 +3,5 @@
 ```
 $ moby-driver -y=".osg" -v=1 test.xml
 ```
-* The conversion of these files to a video is a separate process from Moby
 
 [[Wiki home|Home]]
