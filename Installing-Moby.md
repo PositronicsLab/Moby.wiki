@@ -20,11 +20,13 @@ All remaining packages should be development versions.
 
 # Installing __Moby__ from source
 * Standard CMake process
-* In base directory:
+* Create build directory and run cmake, make, make install
 ```
-~/path_to_Moby/Moby $ cmake .
-~/path_to_Moby/Moby $ make
-~/path_to_Moby/Moby $ sudo make install
+Moby $ mkdir build
+Moby $ cd build/
+Moby/build $ cmake ..
+Moby/build $ make
+Moby/build $ sudo make install
 ```
 
 # Installing __Moby__ on Debian/Ubuntu from binaries
