@@ -1,5 +1,19 @@
-* Compile the doxygen documentation for Moby to get its API documentation (from the docs directory, type `doxygen Moby`)
-* Create the simulation (`Simulator` if no contacts or joint limits, `EventDrivenSimulator` otherwise), like `shared_ptr<EventDrivenSimulator> s(new EventDrivenSimulator)`
+### Documentation
+* Compile the doxygen documentation for Moby to get its API documentation
+```
+Moby/docs $ doxygen Moby
+```
+### Building the Simulation
+* Create the simulation (`Simulator` if no contacts or joint limits, `EventDrivenSimulator` otherwise)
+* If there are no contacts or joint limits, use Simulator
+```
+  boost::shared_ptr<Moby::Simulator> sim(new Moby::Simulator());
+```
+* Otherwise use an EventDrivenSimulator
+```
+  boost::shared_ptr<Moby::EventDrivenSimulator> sim(new EventDrivenSimulator());
+```
+
 * Create one or more model(s) and add them to the simulation, see [[Constructing models|Constructing-models]], like `s->add_dynamic_body(.)`
 * Set contact parameters for any bodies that may come into contact (unnecessary for `Simulator`), see EventDrivenSimulator.h
 * Set unchecked pairs, denoting bodies not checked for contact (unnecessary for `Simulator`), see EventDrivenSimulator.h
