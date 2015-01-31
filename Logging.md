@@ -18,7 +18,10 @@
 * -lp=x (where x is a natural number) stops logging at a particular simulation iteration (x).
 
 ### Turning on logging from code
-* setting the logging type (see driver.cpp line 172)
+* To set the logging type, set reporting_level according to the same options as with moby-driver
+```
+Log<OutputToFile>::reporting_level = x;
+```
 * setting the logging output (open Log<OutputToFile>::stream in append mode)
 
 [[Wiki home|Home]]
