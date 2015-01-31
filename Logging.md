@@ -20,7 +20,7 @@
 ### Turning on logging from code
 * To set the logging type, set reporting_level according to the same options as with moby-driver
 ```
-Log<OutputToFile>::reporting_level = x;
+  Log<OutputToFile>::reporting_level = x;
 ```
 * setting the logging output (open Log<OutputToFile>::stream in append mode)
 
