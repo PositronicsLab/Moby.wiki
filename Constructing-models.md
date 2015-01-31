@@ -1,12 +1,19 @@
 ## Constructing rigid body models
 
 ### Setting up mass and inertial properties
-* Can do this from primitives or manually (using `RigidBody::set_inertia()` or _mass_ and _inertia_ XML attributes for <RigidBody>)
 * To set from primitives in XML use InertiaFromPrimitive:
 ```
 <RigidBody id="box" enabled="true" position="0 .5000 0" angular-velocity="0 10.00 0" visualization-id="b1" linear-velocity="0 0 0">
   <InertiaFromPrimitive primitive-id="b1" />
 </RigidBody>
+```
+* To do this in code, set the mass of your primitive, then use set_inertia, passing the inertia of your primitive
+```
+  Moby::PrimitivePtr box_prim(new Moby::BoxPrimitive(1, 1, 1));
+  box_prim->set_mass(10);
+
+  Moby::RigidBodyPtr box(new Moby::RigidBody());
+  box->set_inertia(box_prim->get_inertia());
 ```
 
 ### Setting up geometries for collision
@@ -16,6 +23,12 @@
   <InertiaFromPrimitive primitive-id="b1" />
   <CollisionGeometry primitive-id="b1" />
 </RigidBody>
+```
+* Do this in code with a CollisionGeometry object, taking the geometry from a primitive
+```
+  Moby::CollisionGeometryPtr box1CG(new Moby::CollisionGeometry());
+  box1CG->set_single_body(box);   //box is the RigidBody
+  box1CG->set_geometry(box_prim1);
 ```
 
 ### Setting up geometries for visualization 
@@ -28,6 +41,13 @@
 ```
 <RigidBody name="ground" id="ground" enabled="false" vvisualization-filename="ground.wrl" position="0 -.25 0">
 </RigidBody>
+```
+* You can also do this in code from primitives
+```
+  Moby::PrimitivePtr box_prim1(new Moby::BoxPrimitive(1, 1, 1));
+  
+  Moby::RigidBodyPtr box(new Moby::RigidBody());
+  box->set_visualization_data(box_prim1->create_visualization());
 ```
 
 ## Constructing articulated body models
