@@ -51,5 +51,12 @@ Moby/docs $ doxygen Moby
     1. Select a step size (typically from 0.0001 to 0.1)
     2. Step the simulation
     3. Update any graphics (you can call the the `update_visualization()` method if you're using *OpenSceneGraph*)
+```
+  double step_size = 0.01;
+  while(true) {
+    sim->step(step_size);
+    sim->update_visualization();
+  }
+```
 
 [[Wiki home|Home]]
