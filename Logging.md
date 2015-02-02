@@ -20,8 +20,11 @@
 ### Turning on logging from code
 * To set the logging type, set reporting_level according to the same options as with moby-driver
 ```
-  Log<OutputToFile>::reporting_level = x;
+  Moby::Log<Moby::OutputToFile>::reporting_level = x;
 ```
-* setting the logging output (open Log<OutputToFile>::stream in append mode)
+* To specify the logging output, open OutputToFile::stream in append mode and specify your log file
+```
+  Moby::OutputToFile::stream.open("logfile.txt", std::ofstream::out | std::ofstream::app);
+```
 
 [[Wiki home|Home]]
