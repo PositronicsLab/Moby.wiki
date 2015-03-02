@@ -16,5 +16,9 @@ Sliding and rolling sphere
 
 Rimless wheel
 
+Spinning, fixed articulated table
+
+Spinning articulated table
+
 Passive dynamic walker
 
