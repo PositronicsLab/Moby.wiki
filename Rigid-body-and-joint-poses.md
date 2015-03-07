@@ -1,8 +1,8 @@
 Rigid bodies in _Moby_ use a number of poses to facilitate fast and correct computations between frames. The poses and their relationships follow:
 
 * **pose** (also known as the **link pose**): a pose defined at an arbitrary point on the rigid link. You can get this pose through `RigidBody::get_pose()`
-* **inertial pose**: a pose defined relative to the **link pose** such that the center-of-mass of the link is defined at the center of the coordinate frame. For increased speed, it would also be straightforward to define this pose along the principle moments of inertia of the link, but this is not currently done (this modification is planned for a future update). You can get this pose through `RigidBody::get_inertial_pose()`.
-* **mixed pose**: a pose defined relative to the global frame, but kept updated to match the center-of-mass of the link as the link pose changes. The **mixed pose** is good for debugging because all linear and angular vectors are aligned with the global frame (and therefore easy to interpret). You can get this pose through `RigidBody::get_mixd_pose()`.
+* **inertial pose**: a pose defined relative to the **link pose** such that the center-of-mass of the link is defined at the center of the coordinate frame. For increased speed, it would also be straightforward to define this pose along the principle moments of inertia of the link, but this is not necessary or exploited (this modification is planned for a future update of _Ravelin_). You can get this pose through `RigidBody::get_inertial_pose()`.
+* **gc pose**: a pose defined relative to the global frame, but kept updated to match the center-of-mass of the link as the link pose changes. The **mixed pose** is good for debugging because all linear and angular vectors are aligned with the global frame (and therefore easy to interpret). You can get this pose through `RigidBody::get_mixd_pose()`.
 
 Joints (actually _Ravelin_ joints) similarly use a number of poses. The poses and their relationships follow:
 
