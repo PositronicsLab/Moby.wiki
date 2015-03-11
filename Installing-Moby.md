@@ -30,7 +30,7 @@ Moby/build $ sudo make install
 ```
 
 # Installing __Moby__ on Debian/Ubuntu from binaries
-* add ppa gwu-positronics/moby to your software sources, update, and install moby
+Add ppa gwu-positronics/moby to your software sources, update, and install Moby:
 ```
 $ sudo add-apt-repository ppa:gwu-positronics/moby
 $ sudo apt-get update
