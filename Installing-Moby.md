@@ -14,9 +14,9 @@ $ sudo apt-get update
 $ sudo apt-get install moby
 ```
 
-# Installing __Moby__ from source
+### Installing __Moby__ from source
 
-### The following packages are required for building from source:
+#### The following packages are required for building from source:
 * cmake
 * libqhull-dev 
 * libxml2-dev
