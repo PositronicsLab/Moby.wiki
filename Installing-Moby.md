@@ -28,12 +28,14 @@ $ sudo apt-get install moby
 $ sudo apt-get install cmake libqhull-dev libxml2-dev liblapack3-dev libatlas-dev libopenscenegraph-dev libboost-dev
 ```
 
+#### Download the source code
 You can then download the source from _Github_. We ensure that the standard (master) branch builds and works at (nearly) all times:
 ```
 $ git clone https://github.com/PositronicsLab/Moby
 $ cd Moby
 ```
 
+#### Configure and build
 Now install __Moby__ from source using a standard CMake process (i.e., create a build directory, run `cmake`, then `make`, then `make install`):
 
 ```
@@ -44,7 +46,7 @@ Moby/build $ make
 Moby/build $ sudo make install
 ```
 
-## Optional packages when building from source
+#### Optional packages when building from source
 * _boost odeint_ This package will allow one to use advanced integrators from the Boost library
 
 
