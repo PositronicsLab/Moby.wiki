@@ -1,12 +1,9 @@
-## Dependencies
-
 ### Architecture
 * Linux is the officially supported OS.
 * __Moby__ works on OS X if you can get OpenSceneGraph installed (or do not care to use __Moby__'s rendering tools) 
 * __Moby__ is not supported on Windows (and, anecdotally, is difficulty to install)
 
-### Installing binary packages
-# Installing __Moby__ on Debian/Ubuntu from binaries
+### Installing __Moby__ on Debian/Ubuntu from binaries
 
 Make sure you have installed [Ravelin](http://github.com/PositronicsLab/Ravelin) first.
 
