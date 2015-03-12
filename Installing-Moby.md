@@ -17,7 +17,9 @@ $ sudo apt-get update
 $ sudo apt-get install moby
 ```
 
-### Required packages for building from source
+# Installing __Moby__ from source
+
+### The following packages are required for building from source:
 * cmake
 * libqhull-dev 
 * libxml2-dev
@@ -25,9 +27,18 @@ $ sudo apt-get install moby
 * libatlas-dev
 * libopenscenegraph-dev
 * libboost-dev
+```
+$ sudo apt-get install cmake libqhull-dev libxml2-dev liblapack3-dev libatlas-dev libopenscenegraph-dev libboost-dev
+```
 
-# Installing __Moby__ from source
-One installs __Moby__ from source using a standard CMake process (i.e., creating a build directory, running `cmake`, then `make`, then `make install`):
+You can then download the source from _Github_. We ensure that the standard (master) branch builds and works at (nearly) all times:
+```
+$ git clone https://github.com/PositronicsLab/Moby
+$ cd Moby
+```
+
+Now install __Moby__ from source using a standard CMake process (i.e., create a build directory, run `cmake`, then `make`, then `make install`):
+
 ```
 Moby $ mkdir build
 Moby $ cd build/
