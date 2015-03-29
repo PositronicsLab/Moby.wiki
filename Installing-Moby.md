@@ -5,7 +5,8 @@
 
 ### Installing __Moby__ on Debian/Ubuntu from binaries
 
-Make sure you have installed [Ravelin](http://github.com/PositronicsLab/Ravelin) first.
+__Moby__ uses __Ravelin__ to ensure correctness of kinematics and dynamics computations through frame checking (ensuring that quantities are defined in identical frames before performing arithmetic on them). 
+Before installing __Moby__, install [Ravelin](http://github.com/PositronicsLab/Ravelin) first.
 
 Then, add ppa gwu-positronics/moby to your software sources, update, and install __Moby__:
 ```
