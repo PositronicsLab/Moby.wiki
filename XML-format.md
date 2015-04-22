@@ -103,17 +103,15 @@
 SphericalJoint
 UniversalJoint
 ```
-### Integrators
+### Integrators (relevant to event-driven simulations only)
 * Integrators available include BulirschStoerIntegrator, EulerIntegrator, Rosenbrock4Integrator, RungeKuttaFehlbergIntegrator, RungeKuttaImplicitIntegrator, RungeKuttaIntegrator
 * Syntax:
 ```
 <MOBY>
-  <BulirschStoerIntegrator id="" abs-err-tol="1e-1" rel-err-tol="1e-1" />
-  <EulerIntegrator id="" />
-  Rosenbrock4Integrator
-  <RungeKuttaFehlbergIntegrator id="" abs-err-tol="1e-1" rel-err-tol="1e-1" />
-  RungeKuttaImplicitIntegrator
-  <RungeKuttaIntegrator id="" />
+  <BulirschStoerIntegrator id="bs" abs-err-tol="1e-1" rel-err-tol="1e-1" />
+  <EulerIntegrator id="eu" />
+  <RungeKuttaFehlbergIntegrator id="rkf" abs-err-tol="1e-1" rel-err-tol="1e-1" />
+  <RungeKuttaIntegrator id="rk4" />
 </MOBY>
 ```
 
@@ -121,17 +119,17 @@ UniversalJoint
 * When setting up the simulator, link your rigid bodies to a DynamicBody through their id, then you can add contact parameters between objects
 ```
 <MOBY>
-  <EventDrivenSimulator id="simulator" integrator-id="rk4" Euler-step="0">
+  <TimeSteppingSimulator id="simulator">
     <DynamicBody dynamic-body-id="sphere" />
     <DynamicBody dynamic-body-id="ground" />
     <RecurrentForce recurrent-force-id="gravity"  />
     <ContactParameters object1-id="ground" object2-id="sphere" epsilon="0" mu-coulomb="10" mu-viscous="0" friction-cone-edges="8" />
-  </EventDrivenSimulator>
+  </TimeSteppingSimulator>
 </MOBY>
 ```
 
 
 * General layout of Moby's XML files (Use XML files under /example path as examples)
-* Specific documentation for primitives (SpherePrimitive, BoxPrimitive, TriangleMeshPrimitive, CylinderPrimitive, ConePrimitive, HeightmapPrimitive, PlanePrimitive); RigidBody; RCArticulatedBody; GravityForce; joints (FixedJoint, PrismaticJoint, RevoluteJoint, SphericalJoint, UniversalJoint); integrators (BulirschStoerIntegrator, EulerIntegrator, Rosenbrock4Integrator, RungeKuttaFehlbergIntegrator, RungeKuttaImplicitIntegrator, RungeKuttaIntegrator); ContactParameters; and simulators (Simulator; EventDrivenSimulator). Use XML files under /example path as examples, scour   load_from_xml()/save_to_xml() in various .cpp files (e.g., src/RungeKuttaImplicitIntegrator), and don't forget to examine parent classes!
+* Specific documentation for primitives (SpherePrimitive, BoxPrimitive, TriangleMeshPrimitive, CylinderPrimitive, ConePrimitive, HeightmapPrimitive, PlanePrimitive); RigidBody; RCArticulatedBody; GravityForce; joints (FixedJoint, PrismaticJoint, RevoluteJoint, SphericalJoint, UniversalJoint); integrators (BulirschStoerIntegrator, EulerIntegrator, Rosenbrock4Integrator, RungeKuttaFehlbergIntegrator, RungeKuttaImplicitIntegrator, RungeKuttaIntegrator); ContactParameters; and simulators (Simulator; EventDrivenSimulator; TimeSteppingSimulator). Use XML files under /example path as examples, scour   load_from_xml()/save_to_xml() in various .cpp files (e.g., src/RungeKuttaImplicitIntegrator), and don't forget to examine parent classes!
 
 [[Wiki home|https://github.com/PositronicsLab/Moby/wiki/Home]]
