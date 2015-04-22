@@ -9,9 +9,9 @@ Moby/docs $ doxygen Moby
 ```
   boost::shared_ptr<Moby::Simulator> sim(new Moby::Simulator());
 ```
-* Otherwise use an EventDrivenSimulator
+* Otherwise use a TimeSteppingSimulator
 ```
-  boost::shared_ptr<Moby::EventDrivenSimulator> sim(new EventDrivenSimulator());
+  boost::shared_ptr<Moby::TimeSteppingSimulator> sim(new TimeSteppingSimulator());
 ```
 
 * Create one or more model(s) and add them to the simulation, see [[Constructing models|Constructing-models]]
