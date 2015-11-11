@@ -17,18 +17,25 @@
 
 ### Primitives
 * Primitives that are available to add to a simulation include Sphere, Box, TriangleMesh, Cylinder, Cone, Heightmap, Plane
-* Syntax for each primitive:
+* Example use of each primitive, showing specific options:
 ```
 <MOBY>
-  <Sphere id="" radius="" density="" />
-  <Box id="" xlen="" ylen="" zlen="" density="" />
-  TriangleMesh
-  <Cylinder id="" height="" radius="" density="" rpy="" />
-  Cone
-  Heightmap
-  <Plane id="" />
+  <Sphere id="sphere" radius="0.1" />
+  <Box id="box" xlen="1.0" ylen="1.0" zlen="1.0" />
+
+  <!-- the cylinder's axis is aligned with the y-axis -->
+  <Cylinder id="cylinder" height="1.0" radius="1.0"  />
+
+  <!-- the plane's equation is y=0 -->
+  <Plane id="plane" />
+
+  <!-- the axis of revolution is the z-axis -->
+  <Torus id="torus" major-radius=".7" minor-radius=".3" />
 </MOBY>
 ```
+
+All primitives take the following options:
+* `id` *[required]* the unique identifier for the primitive
 
 ### GravityForce
 * To add a gravity force:
