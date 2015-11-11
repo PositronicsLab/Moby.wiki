@@ -99,6 +99,9 @@ The `RigidBody` tag accepts the following child nodes:
     * `relative-rpy` relative orientation of the primitive used to compute the inertia, defined using roll-pitch-yaw (behavior undefined if `relative-aangle` also specified)
 
 ### RCArticulatedBody
+
+An `RCArticulatedBody` is an articulated body defined in reduced (minimal or almost minimal) coordinates. The dynamics for such bodies can be computed rapidly if joints admit few degrees-of-freedom (ex. revolute, prismatic, universal). Reduced coordinates also have the advantage of not requiring any constraint stabilization (as long as there are no kinematic loops) and straightforward provision of Jacobian matrices used in robotics applications. Reduced coordinates become less computationally efficient when used with joints with greater degrees-of-freedom (spherical, ball-and-socket). 
+
 * Add RCArticulatedBody with
 ```
 <RCArticulatedBody id="" floating-base="false" fdyn-algorithm="crb" fdyn-algorithm-frame="link" rotate="0.0 0.05 0.0" translate="0.45,0,0" >
