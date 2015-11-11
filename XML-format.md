@@ -67,11 +67,11 @@ The `RigidBody` tag takes the following attributes:
 * `id` **[required]** the unique identifier for the primitive
 * `mass` the mass of the rigid body (behavior undefined if `density` or one or more `InertiaFromPrimitive` tags already specified)
 * `inertia` the 3x3 inertia matrix of the rigid body (MATLAB/Octave format,  or one or more `InertiaFromPrimitive` tags already specified)
-* `position` the location of the rigid body's reference frame (not necessary its center-of-mass)
+* `position` the location of the rigid body's reference frame (not necessarily its center-of-mass, applied after rotation specified by `rpy`/`quat`/`aangle`)
 * `rpy` the roll-pitch-yaw orientation of the rigid body's reference frame (behavior undefined if `aangle` or `quat` already specified)
 * `quat` the unit quaternion orientation (qw,qx,qy,qz) of the rigid body's reference frame (behavior undefined if `aangle` or `rpy` already specified) 
 * `aangle` the axis-angle orientation of the rigid body's reference frame (behavior undefined if `aangle` or `quat` already specified)
-* `inertial-relative-com` the offset of the body's inertial frame from its reference frame
+* `inertial-relative-com` the offset of the body's inertial frame from its reference frame  (applied after rotation specified by `inertia-relative-aangle'/`inertia-relative-rpy`/`inertia-relative-quat` if any)
 * `inertial-relative-rpy` the relative roll-pitch-yaw orientation of the rigid body's inertial frame (behavior undefined if `inertial-relative-aangle` or `inertial-relative-quat` already specified)
 * `inertial-relative-quat` the unit quaternion describing the relative orientation (qw,qx,qy,qz) of the rigid body's inertial frame (behavior undefined if `inertial-relative-aangle` or `inertial-relative-rpy` already specified) 
 * `inertial-relative-aangle` the axis-angle orientation of the rigid body's inertial frame (behavior undefined if `inertial-relative-aangle` or `inertial-relative-quat` already specified)
@@ -94,7 +94,7 @@ The `RigidBody` tag accepts the following child nodes:
     * `relative-rpy` relative orientation of the primitive, defined using roll-pitch-yaw (behavior undefined if `relative-aangle` also specified)
 * `InertiaFromPrimitive` one or more tags used for computing the inertia of a rigid body
     * `primitive-id` **(required)** the primitive used to compute the inertia
-    * `relative-origin` relative offset of the primitive used to compute the inertia
+    * `relative-origin` relative offset of the primitive used to compute the inertia (applied after rotation specified by `relative-aangle'/`relative-rpy` if any)
     * `relative-aangle` relative orientation of the primitive used to compute the inertia, defined in axis-angle orientation (behavior undefined if `relative-rpy` also specified)
     * `relative-rpy` relative orientation of the primitive used to compute the inertia, defined using roll-pitch-yaw (behavior undefined if `relative-aangle` also specified)
 
@@ -127,6 +127,13 @@ The `RigidBody` tag accepts the following child nodes:
   <!-- full example Moby/example/parts-feeder/feeder.xml -->
 </RCArticulatedBody>
 ```
+
+The `RCArticulatedBody` tag takes the following attributes:
+* `urdf-filename` the filename to read a URDF from
+* `fdyn-algorithm` the forward dynamics algorithm, valid choices are "crb" (the Composite Rigid Body Algorithm) and "fsab" (the Featherstone Articulated Body Algorithm)
+* `fdyn-algorithm-frame` the frame that forward dynamics is computed in. Different choices have slight advantages for efficiency, as described in Featherstone's "Robot Dynamics Algorithms" book. Valid choices are "global", "link", "linkinertia", "linkcom", and "joint". These values can be experimented with, but the user is unlikely to see substantial practical performance differences. "global" should be avoided, however, because of issues with floating point arithmetic described in Featherstone's book.
+* `translate` the 3D translation vector applied to the articulated body's base (and all links emanating from it, applied after rotation specified by `rpy' if any)
+* `rpy` the roll-pitch-yaw orientation applied to the articulated body's base  (and all links emanating from it)
 
 ### Joints
 * Available joints are FixedJoint, PrismaticJoint, RevoluteJoint, SphericalJoint, UniversalJoint
