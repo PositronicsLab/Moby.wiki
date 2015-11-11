@@ -175,19 +175,44 @@ Each joint tag accepts the following child nodes:
     * `visualization-rel-rpy` the relative orientation of the geometry, specified using roll-pitch-yaw, used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph, behavior is undefined if `visualization-rel-quat` also specified)
     * `visualization-rel-quat` the relative orientation of the geometry, specified as a unit quaternion (qw qx qy qz) used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph, behavior is undefined if `visualization-rel-rpy` also specified)
 
-#### Implicit constraints
-
 #### PlanarJoint
 
-The inboard link of a planar joints _must_ be a disabled rigid body. 
+The inboard link of a planar joints _must_ be a disabled rigid body (see attribute `enabled` of `RigidBody`)
 
 The planar joint takes one unique attribute:
 * `normal` the global axis of rotation
 
 
-
 ### Simulators
-* When setting up the simulator, link your rigid bodies to a DynamicBody through their id, then you can add contact parameters between objects
+Two types of simulators can be created: `Simulator` and `TimeSteppingSimulator`. The latter permits contact between bodies. The former is provided for speed in robotics applications that can leverage it. The time stepping simulator computes, and steps precisely to, contacting configurations (if any).
+
+Both `Simulator` and `TimeSteppingSimulator` accept the following attributes:
+* `id` **[required]** the unique identifier for the simulator
+* `current-time` the current time of the simulator [0,infinity]
+* `dissipator-id` an optional kinetic energy dissipation mechanism for promoting simulation stability 
+
+Both `Simulator` and `TimeSteppingSimulator` accept the following child nodes:
+* `DynamicBody`
+    * `dynamic-body-id` the unique identifier of a `RigidBody` or `RCArticulatedBody` object
+* `ImplicitConstraint`
+    * `joint-id` the unique identifier of an implicit joint constraining two bodies
+* `RecurrentForce`
+    * `recurrent-force-id` the unique identifier of a force applied in a recurrent manner to bodies (like gravity)
+
+`TimeSteppingSimulator` accepts the following attributes:
+* `min-step-size` the time stepping simulator will not take steps below this size 
+
+`TimeSteppingSimulator` accepts the following child node:
+* `ContactParameters`
+    * `object1-id` **(required)**
+    * `object2-id` **(required)**
+    * `epsilon` the coefficient [0,1] of restitution (Poisson restitution model)
+    * `mu-coulomb` the coefficient of Coulomb friction [0,infinity]
+    * `mu-viscous` the coefficient of viscous friction [0,infinity]
+    * `friction-cone-edges` the number of edges in the polygonal approximation to the friction cone
+    * `compliance` the compliance of the contact [0,infinity], zero is equivalent to a fully rigid contact
+
+Example:
 ```
 <MOBY>
   <TimeSteppingSimulator id="simulator">
@@ -198,5 +223,7 @@ The planar joint takes one unique attribute:
   </TimeSteppingSimulator>
 </MOBY>
 ```
+
+
 
 [[Wiki home|https://github.com/PositronicsLab/Moby/wiki/Home]]
