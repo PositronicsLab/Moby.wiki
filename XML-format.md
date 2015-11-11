@@ -65,8 +65,8 @@ All primitives take the following attributes:
 
 The `RigidBody` tag takes the following attributes:
 * `id` **[required]** the unique identifier for the primitive
-* `mass` the mass of the rigid body (behavior undefined if `density` already specified)
-* `inertia` the 3x3 inertia matrix of the rigid body (MATLAB/Octave format)
+* `mass` the mass of the rigid body (behavior undefined if `density` or one or more `InertiaFromPrimitive` tags already specified)
+* `inertia` the 3x3 inertia matrix of the rigid body (MATLAB/Octave format,  or one or more `InertiaFromPrimitive` tags already specified)
 * `position` the location of the rigid body's reference frame (not necessary its center-of-mass)
 * `rpy` the roll-pitch-yaw orientation of the rigid body's reference frame (behavior undefined if `aangle` or `quat` already specified)
 * `quat` the unit quaternion orientation (qw,qx,qy,qz) of the rigid body's reference frame (behavior undefined if `aangle` or `rpy` already specified) 
