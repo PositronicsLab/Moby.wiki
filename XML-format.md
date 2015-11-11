@@ -34,7 +34,7 @@
 </MOBY>
 ```
 
-All primitives take the following options:
+All primitives take the following attributes:
 * `id` **[required]** the unique identifier for the primitive
 * `mass` the mass of the primitive (behavior undefined if `density` already specified)
 * `density` the density of the primitive (behavior undefined if `mass` already specified)
@@ -62,6 +62,37 @@ All primitives take the following options:
   </RigidBody>
 </MOBY>
 ```
+
+The `RigidBody` tag takes the following attributes:
+* `id` **[required]** the unique identifier for the primitive
+* `mass` the mass of the rigid body (behavior undefined if `density` already specified)
+* `inertia` the 3x3 inertia matrix of the rigid body (MATLAB/Octave format)
+* `position` the location of the rigid body's reference frame (not necessary its center-of-mass)
+* `rpy` the roll-pitch-yaw orientation of the rigid body's reference frame (behavior undefined if `aangle` or `quat` already specified)
+* `quat` the unit quaternion orientation (qw,qx,qy,qz) of the rigid body's reference frame (behavior undefined if `aangle` or `rpy` already specified) 
+* `aangle` the axis-angle orientation of the rigid body's reference frame (behavior undefined if `aangle` or `quat` already specified)
+* `inertial-relative-com` the offset of the body's inertial frame from its reference frame
+* `inertial-relative-rpy` the relative roll-pitch-yaw orientation of the rigid body's inertial frame (behavior undefined if `inertial-relative-aangle` or `inertial-relative-quat` already specified)
+* `inertial-relative-quat` the unit quaternion describing the relative orientation (qw,qx,qy,qz) of the rigid body's inertial frame (behavior undefined if `inertial-relative-aangle` or `inertial-relative-rpy` already specified) 
+* `inertial-relative-aangle` the axis-angle orientation of the rigid body's inertial frame (behavior undefined if `inertial-relative-aangle` or `inertial-relative-quat` already specified)
+* `linear-velocity` the linear velocity of the rigid body at its center-of-mass
+* `angular-velocity` the angular velocity of the rigid body, defined in the global frame
+* `visualization-id` the identifier of the primitive used for visualizing the rigid body (only applicable if Moby is used with OpenSceneGraph)
+* `visualization-filename` the filename of the geometric description used for visualizing the rigid body (only applicable if Moby is used with OpenSceneGraph)
+
+The `RigidBody` tag accepts the following child nodes:
+* `Visualization`
+    * `visualization-id`
+    * `visualization-filename`
+    * `visualization-rel-origin`
+    * `visualization-rel-rpy`
+    * `visualization-rel-quat`
+* `CollisionGeometry`
+* `InertiaFromPrimitive`
+    * `primitive-id`
+    * `relative-origin`
+    * `relative-aangle`
+    * `relative-rpy`
 
 ### RCArticulatedBody
 * Add RCArticulatedBody with
