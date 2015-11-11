@@ -81,18 +81,22 @@ The `RigidBody` tag takes the following attributes:
 * `visualization-filename` the filename of the geometric description used for visualizing the rigid body (only applicable if Moby is used with OpenSceneGraph)
 
 The `RigidBody` tag accepts the following child nodes:
-* `Visualization`
-    * `visualization-id`
-    * `visualization-filename`
-    * `visualization-rel-origin`
-    * `visualization-rel-rpy`
-    * `visualization-rel-quat`
-* `CollisionGeometry`
-* `InertiaFromPrimitive`
-    * `primitive-id`
-    * `relative-origin`
-    * `relative-aangle`
-    * `relative-rpy`
+* `Visualization` one or more tags used for visualization
+    * `visualization-id` the identifier of the primitive used for visualizing the rigid body (only applicable if Moby is used with OpenSceneGraph, behavior unspecified if `visualization-id` also specified)
+    * `visualization-filename` the filename of the geometric description used for visualizing the rigid body (only applicable if Moby is used with OpenSceneGraph, behavior unspecified if `visualization-filename` also specified)
+    * `visualization-rel-origin` the translation offset of the geometry used for visualizing the rigid body (only applicable if Moby is used with OpenSceneGraph)
+    * `visualization-rel-rpy` the relative orientation of the geometry, specified using roll-pitch-yaw, used for visualizing the rigid body (only applicable if Moby is used with OpenSceneGraph, behavior is undefined if `visualization-rel-quat` also specified)
+    * `visualization-rel-quat` the relative orientation of the geometry, specified as a unit quaternion (qw qx qy qz) used for visualizing the rigid body (only applicable if Moby is used with OpenSceneGraph, behavior is undefined if `visualization-rel-rpy` also specified)
+* `CollisionGeometry` one or more tags used for computing geometric intersections and computing points of contact between rigid bodies
+    * `primitive-id` **(required)** the primitive used for intersection checking
+    * `relative-origin` relative offset of the primitive 
+    * `relative-aangle` relative orientation of the primitive, defined in axis-angle orientation (behavior undefined if `relative-rpy` also specified)
+    * `relative-rpy` relative orientation of the primitive, defined using roll-pitch-yaw (behavior undefined if `relative-aangle` also specified)
+* `InertiaFromPrimitive` one or more tags used for computing the inertia of a rigid body
+    * `primitive-id` **(required)** the primitive used to compute the inertia
+    * `relative-origin` relative offset of the primitive used to compute the inertia
+    * `relative-aangle` relative orientation of the primitive used to compute the inertia, defined in axis-angle orientation (behavior undefined if `relative-rpy` also specified)
+    * `relative-rpy` relative orientation of the primitive used to compute the inertia, defined using roll-pitch-yaw (behavior undefined if `relative-aangle` also specified)
 
 ### RCArticulatedBody
 * Add RCArticulatedBody with
