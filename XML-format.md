@@ -35,7 +35,13 @@
 ```
 
 All primitives take the following options:
-* `id` *[required]* the unique identifier for the primitive
+* `id` **[required]** the unique identifier for the primitive
+* `mass` the mass of the primitive (behavior undefined if `density` already specified)
+* `density` the density of the primitive (behavior undefined if `mass` already specified)
+* `position` the translational offset of the primitive 
+* `rpy` the roll-pitch-yaw orientation of the primitive (behavior undefined if `aangle` or `quat` already specified)
+* `quat` the unit quaternion orientation (qw,qx,qy,qz) of the primitive (behavior undefined if `aangle` or `rpy` already specified) 
+* `aangle` the axis-angle orientation of the primitive (behavior undefined if `aangle` or `quat` already specified)
 
 ### GravityForce
 * To add a gravity force:
