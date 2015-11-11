@@ -65,6 +65,7 @@ All primitives take the following attributes:
 
 The `RigidBody` tag takes the following attributes:
 * `id` **[required]** the unique identifier for the rigid body
+* `enabled` if "false", then the rigid body is treated as having infinite inertia. If the rigid body is a link within an articulated body defined in reduced coordinates (see `RCArticulatedBody` below), `enabled="false"` is only valid if the link is a base link (changes the base from "floating" to "fixed").  The default value is `enabled="true"`)
 * `mass` the mass of the rigid body (behavior undefined if `density` or one or more `InertiaFromPrimitive` tags already specified)
 * `inertia` the 3x3 inertia matrix of the rigid body (MATLAB/Octave format,  or one or more `InertiaFromPrimitive` tags already specified)
 * `position` the location of the rigid body's reference frame (not necessarily its center-of-mass, applied after rotation specified by `rpy`/`quat`/`aangle`)
@@ -174,6 +175,16 @@ Each joint tag accepts the following child nodes:
     * `visualization-rel-rpy` the relative orientation of the geometry, specified using roll-pitch-yaw, used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph, behavior is undefined if `visualization-rel-quat` also specified)
     * `visualization-rel-quat` the relative orientation of the geometry, specified as a unit quaternion (qw qx qy qz) used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph, behavior is undefined if `visualization-rel-rpy` also specified)
 
+#### Implicit constraints
+
+#### PlanarJoint
+
+The inboard link of a planar joints _must_ be a disabled rigid body. 
+
+The planar joint takes one unique attribute:
+    * `normal` the global axis of rotation
+
+
 
 ### Simulators
 * When setting up the simulator, link your rigid bodies to a DynamicBody through their id, then you can add contact parameters between objects
@@ -187,9 +198,5 @@ Each joint tag accepts the following child nodes:
   </TimeSteppingSimulator>
 </MOBY>
 ```
-
-
-* General layout of Moby's XML files (Use XML files under /example path as examples)
-* Specific documentation for primitives (SpherePrimitive, BoxPrimitive, TriangleMeshPrimitive, CylinderPrimitive, ConePrimitive, HeightmapPrimitive, PlanePrimitive); RigidBody; RCArticulatedBody; GravityForce; joints (FixedJoint, PrismaticJoint, RevoluteJoint, SphericalJoint, UniversalJoint); integrators (BulirschStoerIntegrator, EulerIntegrator, Rosenbrock4Integrator, RungeKuttaFehlbergIntegrator, RungeKuttaImplicitIntegrator, RungeKuttaIntegrator); ContactParameters; and simulators (Simulator; EventDrivenSimulator; TimeSteppingSimulator). Use XML files under /example path as examples, scour   load_from_xml()/save_to_xml() in various .cpp files (e.g., src/RungeKuttaImplicitIntegrator), and don't forget to examine parent classes!
 
 [[Wiki home|https://github.com/PositronicsLab/Moby/wiki/Home]]
