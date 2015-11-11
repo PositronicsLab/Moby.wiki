@@ -157,11 +157,11 @@ Joints can take the following attributes:
 * `id` **[required]** the unique identifier for the joint
 * `visualization-id` the identifier of the primitive used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph)
 * `visualization-filename` the filename of the geometric description used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph)
-* `lower-limits` rigid lower limit(s) on the joint (not valid for FixedJoint)
-* `upper-limits` rigid upper limit(s) on the joint (not valid for FixedJoint)
-* `q` sets the initial configuration of the joint (moves the attached bodies, not valid for FixedJoint)
-* `qd` the initial velocity(-ies) of the joint degrees-of-freedom (not valid for FixedJoint)
-* `q-tare` _labels_ the configuration of the joint degrees-of-freedom (does not move the attached bodies, not valid for FixedJoint)
+* `lower-limits` rigid lower limit(s) on the joint (not valid for FixedJoint or Gears)
+* `upper-limits` rigid upper limit(s) on the joint (not valid for FixedJoint or Gears)
+* `q` sets the initial configuration of the joint (moves the attached bodies, not valid for FixedJoint or Gears)
+* `qd` the initial velocity(-ies) of the joint degrees-of-freedom (not valid for FixedJoint or Gears)
+* `q-tare` _labels_ the configuration of the joint degrees-of-freedom (does not move the attached bodies, not valid for FixedJoint or Gears)
 * `restitution-coeff` Poisson-type restitution coefficient in [0,1] applied to joints that collide with their limits
 * `inboard-link-id` **(required)** the link of the rigid body that is the inboard link of this joint (distinction between inboard/outboard only relevant for `RCArticulatedBody` types) 
 * `outboard-link-id` **(required)** the link of the rigid body that is the outboard link of this joint (distinction between inboard/outboard only relevant for `RCArticulatedBody` types) 
@@ -182,6 +182,14 @@ The inboard link of a planar joints _must_ be a disabled rigid body (see attribu
 The planar joint takes one unique attribute:
 * `normal` the global axis of rotation
 
+#### Gears
+
+Enforces a torque/speed relationship for one degree of freedom joints. Unlike many other popular forms of simulating joints, incorporates gyroscopic forces.
+
+The gear joint takes one unique attribute:
+
+** TODO: fix this **
+* `gear-ratio` the ratio of the movement of the inboard link to the outboard link
 
 ### Simulators
 Two types of simulators can be created: `Simulator` and `TimeSteppingSimulator`. The latter permits contact between bodies. The former is provided for speed in robotics applications that can leverage it. The time stepping simulator computes, and steps precisely to, contacting configurations (if any).
