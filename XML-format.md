@@ -182,7 +182,7 @@ Each joint tag accepts the following child nodes:
 The inboard link of a planar joints _must_ be a disabled rigid body. 
 
 The planar joint takes one unique attribute:
-    * `normal` the global axis of rotation
+* `normal` the global axis of rotation
 
 
 
