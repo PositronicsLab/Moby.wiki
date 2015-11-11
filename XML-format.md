@@ -64,7 +64,7 @@ All primitives take the following attributes:
 ```
 
 The `RigidBody` tag takes the following attributes:
-* `id` **[required]** the unique identifier for the primitive
+* `id` **[required]** the unique identifier for the rigid body
 * `mass` the mass of the rigid body (behavior undefined if `density` or one or more `InertiaFromPrimitive` tags already specified)
 * `inertia` the 3x3 inertia matrix of the rigid body (MATLAB/Octave format,  or one or more `InertiaFromPrimitive` tags already specified)
 * `position` the location of the rigid body's reference frame (not necessarily its center-of-mass, applied after rotation specified by `rpy`/`quat`/`aangle`)
@@ -102,14 +102,9 @@ The `RigidBody` tag accepts the following child nodes:
 
 An `RCArticulatedBody` is an articulated body defined in reduced (minimal or almost minimal) coordinates. The dynamics for such bodies can be computed rapidly if joints admit few degrees-of-freedom (ex. revolute, prismatic, universal). Reduced coordinates also have the advantage of not requiring any constraint stabilization (as long as there are no kinematic loops) and straightforward provision of Jacobian matrices used in robotics applications. Reduced coordinates become less computationally efficient when used with joints with greater degrees-of-freedom (spherical, ball-and-socket). 
 
-* Add RCArticulatedBody with
+* Such articulated bodies are constructed by embedding rigid bodies and joints within, as below:
 ```
-<RCArticulatedBody id="" floating-base="false" fdyn-algorithm="crb" fdyn-algorithm-frame="link" rotate="0.0 0.05 0.0" translate="0.45,0,0" >
-</RCArticulatedBody>
-```
-* Construct by adding Rigid Bodies, Joints within
-```
-<RCArticulatedBody id="" floating-base="false" fdyn-algorithm="crb" fdyn-algorithm-frame="link" rotate="0.0 0.05 0.0" translate="0.45,0,0" >
+<RCArticulatedBody id="" floating-base="false" fdyn-algorithm="crb" fdyn-algorithm-frame="link" rpy="0.0 0.05 0.0" translate="0.45,0,0" >
   <RigidBody id="BASE" color="0 0 0 0" position="0 0 -0.02" angular-velocity="0 0 0" linear-velocity="0 0 0" visualization-id="base" compliant="false">
   </RigidBody>
 
@@ -132,6 +127,7 @@ An `RCArticulatedBody` is an articulated body defined in reduced (minimal or alm
 ```
 
 The `RCArticulatedBody` tag takes the following attributes:
+* `id` **[required]** the unique identifier for the articulated body
 * `urdf-filename` the filename to read a URDF from
 * `fdyn-algorithm` the forward dynamics algorithm, valid choices are "crb" (the Composite Rigid Body Algorithm) and "fsab" (the Featherstone Articulated Body Algorithm)
 * `fdyn-algorithm-frame` the frame that forward dynamics is computed in. Different choices have slight advantages for efficiency, as described in Featherstone's "Robot Dynamics Algorithms" book. Valid choices are "global", "link", "linkinertia", "linkcom", and "joint". These values can be experimented with, but the user is unlikely to see substantial practical performance differences. "global" should be avoided, however, because of issues with floating point arithmetic described in Featherstone's book.
@@ -139,9 +135,11 @@ The `RCArticulatedBody` tag takes the following attributes:
 * `rpy` the roll-pitch-yaw orientation applied to the articulated body's base  (and all links emanating from it)
 
 ### Joints
-* Available joints are FixedJoint, PrismaticJoint, RevoluteJoint, SphericalJoint, UniversalJoint
-* Add a joint between two Rigid Bodies by specifying the joint's inboard-link-id and outboard-link-id
+* The following joint types are available: FixedJoint, PrismaticJoint, RevoluteJoint, SphericalJoint, UniversalJoint, PlanarJoint (cannot be embedded within a RCArticulatedBody), and Gears
+* Joints can be explicit (embedded within an RCArticulatedBody) or implicit (embeddable within an RCArticulatedBody or can connect two bodies together) 
+* Joints are added between two rigid bodies by specifying the joint's inboard-link-id and outboard-link-id
 ```
+  <!-- taken from the example above -->
   <RigidBody id="SLIDE1" color="0 0 0 0" position="0 0 0" angular-velocity="0 0 0" linear-velocity="0 0 0" visualization-id="slide1-viz" compliant="false">
     <CollisionGeometry primitive-id="slide1" />
     <InertiaFromPrimitive primitive-id="slide1-viz" />
@@ -153,25 +151,29 @@ The `RCArticulatedBody` tag takes the following attributes:
     <InertiaFromPrimitive primitive-id="slide2-viz" />
   </RigidBody>
 ```
-*Example syntax for each joint type:
-```
-<FixedJoint id="" location="0 0 0" inboard-link-id="" outboard-link-id="" />
-<PrismaticJoint id="" location="0 0 0" inboard-link-id="" outboard-link-id="" axis="1 0 0" />
-<RevoluteJoint id="" q="1.5708" q-tare="-1.5708" qd="0" location="0 0 0" inboard-link-id="base" outboard-link-id="l1" max-forces="10000" lower-limits="-3.14" upper-limits="3.14" coulomb-friction-coeff="0" viscous-friction-coeff="0" restitution-coeff="1" axis="0 0 1" />
-SphericalJoint
-UniversalJoint
-```
-### Integrators (relevant to event-driven simulations only)
-* Integrators available include BulirschStoerIntegrator, EulerIntegrator, Rosenbrock4Integrator, RungeKuttaFehlbergIntegrator, RungeKuttaImplicitIntegrator, RungeKuttaIntegrator
-* Syntax:
-```
-<MOBY>
-  <BulirschStoerIntegrator id="bs" abs-err-tol="1e-1" rel-err-tol="1e-1" />
-  <EulerIntegrator id="eu" />
-  <RungeKuttaFehlbergIntegrator id="rkf" abs-err-tol="1e-1" rel-err-tol="1e-1" />
-  <RungeKuttaIntegrator id="rk4" />
-</MOBY>
-```
+
+Joints can take the following attributes:
+* `id` **[required]** the unique identifier for the joint
+* `visualization-id` the identifier of the primitive used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph)
+* `visualization-filename` the filename of the geometric description used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph)
+* `lower-limits` rigid lower limit(s) on the joint (not valid for FixedJoint)
+* `upper-limits` rigid upper limit(s) on the joint (not valid for FixedJoint)
+* `q` sets the initial configuration of the joint (moves the attached bodies, not valid for FixedJoint)
+* `qd` the initial velocity(-ies) of the joint degrees-of-freedom (not valid for FixedJoint)
+* `q-tare` _labels_ the configuration of the joint degrees-of-freedom (does not move the attached bodies, not valid for FixedJoint)
+* `restitution-coeff` Poisson-type restitution coefficient in [0,1] applied to joints that collide with their limits
+* `inboard-link-id` **(required)** the link of the rigid body that is the inboard link of this joint (distinction between inboard/outboard only relevant for `RCArticulatedBody` types) 
+* `outboard-link-id` **(required)** the link of the rigid body that is the outboard link of this joint (distinction between inboard/outboard only relevant for `RCArticulatedBody` types) 
+* `location` the global location of this joint (only used for initializing the body)
+
+Each joint tag accepts the following child nodes:
+* `Visualization` one or more tags used for visualization
+    * `visualization-id` the identifier of the primitive used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph, behavior unspecified if `visualization-id` also specified)
+    * `visualization-filename` the filename of the geometric description used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph, behavior unspecified if `visualization-filename` also specified)
+    * `visualization-rel-origin` the translation offset of the geometry used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph)
+    * `visualization-rel-rpy` the relative orientation of the geometry, specified using roll-pitch-yaw, used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph, behavior is undefined if `visualization-rel-quat` also specified)
+    * `visualization-rel-quat` the relative orientation of the geometry, specified as a unit quaternion (qw qx qy qz) used for visualizing the joint (only applicable if Moby is used with OpenSceneGraph, behavior is undefined if `visualization-rel-rpy` also specified)
+
 
 ### Simulators
 * When setting up the simulator, link your rigid bodies to a DynamicBody through their id, then you can add contact parameters between objects
