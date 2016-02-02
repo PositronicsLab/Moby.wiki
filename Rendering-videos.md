@@ -1,3 +1,20 @@
+Moby simulations do not necessarily run in real-time or even run at a constant "frame rate" (this is generally true of all simulators: see [our paper](http://robotics.gwu.edu/positronics/wp-content/uploads/2014/11/taylor2014_2.pdf) that describes this phenomenon further). Rendering movies from the simulation output is the most reliable way to visualize the simulation.  
+
+This documentation assumes that you are using Moby with OpenSceneGraph. The example below uses the example located in `example/simple-contact/spinning-box-frictionless.xml`.
+
+### First task: run the simulation
+
+We run `moby-driver` using several options to generate output for rendering movies:
+
+    drum:/home/drum/Moby/example/simple-contact$ moby-driver -s=0.001 -v=10 -mt=10 -y=osg spinning-box-frictionless.xml 
+ 
+The description of the options follows:
+
+* **-s=0.001** I use a step size of 0.001 for this example
+* **-v=10** This tells Moby to output every 10th scene from the simulation
+* **-mt=10.0** Simulate the model for ten seconds  
+* **-y=osg** Output the scene as an OpenSceneGraph file
+
 ### Handled by Moby
 * Moby can save the simulation as an .osg file at regular intervals with the -v(saves simulation every x steps) and -y(specifies file extension) options
 ```
