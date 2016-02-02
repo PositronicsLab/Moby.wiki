@@ -27,12 +27,14 @@ If you have not already done so, install [ffmpeg](https://www.ffmpeg.org/). On r
 
 For our example, we will use the simple movie rendering script that uses a fixed camera and fixed camera target:
 
-    drum:/home/drum/Moby/example/simple-contact$ render_movie_simple /usr/local/bin . 0 0 10 0 0 0 spinning-box-frictionless.mp4
+    drum:/home/drum/Moby/example/simple-contact$ render_movie_simple 100 /usr/local/bin 0 0 10 . 0 0 0 spinning-box-frictionless.mp4
 
 The options (the usage description of `render_movie_simple` is output if insufficient command line options are given) used follow:
 
-* **/usr/local/bin** the path to the directory containing `moby-render`
+* **100** is the frame rate
+* **/usr/local/bin** is the path to the directory containing `moby-render`
 * **0 0 10** the camera position
+* **.** is the path to the directory containing the image
 * **0 0 0** the camera target
 * **spinning-box-frictionless.mp4** the output filename
 
