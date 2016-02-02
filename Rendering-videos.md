@@ -15,6 +15,22 @@ The description of the options follows:
 * **-mt=10.0** Simulate the model for ten seconds  
 * **-y=osg** Output the scene as an OpenSceneGraph file
 
+The output will be a number of `.osg` (OpenSceneGraph) files in your directory.
+
+### Install ffmpeg
+
+If you have not already done so, install [ffmpeg](https://www.ffmpeg.org/). On recent versions of Ubuntu, you may find that `ffmpeg` has been replaced with the `ffmpeg` fork `avconv` (which is installed as part of the `libav-tools` package). Fortunately, the command line options in our rendering scripts work identically (for now) and you can setup a symbolic link to `ffmpeg` using the following command:
+
+    sudo ln -s /usr/bin/avconv /usr/bin/ffmpeg
+
+### Render the OpenSceneGraph files
+
+For our example, we will use the simple movie rendering script that uses a fixed camera and fixed camera target:
+
+drum:/home/drum/Moby/example/simple-contact$ render_movie_simple ../../build . 0 0 10 0 0 0 
+
+_On recent versions of Ubuntu Linux, ffmpeg has been replaced with avconv. 
+
 ### Handled by Moby
 * Moby can save the simulation as an .osg file at regular intervals with the -v(saves simulation every x steps) and -y(specifies file extension) options
 ```
