@@ -27,7 +27,7 @@ If you have not already done so, install [ffmpeg](https://www.ffmpeg.org/). On r
 
 For our example, we will use the simple movie rendering script that uses a fixed camera and fixed camera target:
 
-    drum:/home/drum/Moby/example/simple-contact$ render-movie-simple 100 /usr/local/bin 0 0 10 . 0 0 0 spinning-box-frictionless.mp4 0 1 0
+    drum:/home/drum/Moby/example/simple-contact$ render-movie-simple.sh 100 /usr/local/bin 0 0 10 . 0 0 0 spinning-box-frictionless.mp4 0 1 0
 
 The options (the usage description of `render_movie_simple` is output if insufficient command line options are given) used follow:
 
