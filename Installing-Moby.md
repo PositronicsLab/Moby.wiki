@@ -29,6 +29,9 @@ $ sudo apt-get install moby
 $ sudo apt-get install cmake libqhull-dev libxml2-dev liblapack3-dev libatlas-dev libopenscenegraph-dev libboost-dev
 ```
 
+#### Install Ravelin
+Before installing __Moby__, install [Ravelin](http://github.com/PositronicsLab/Ravelin) first.
+
 #### Download the source code
 You can then download the source from _Github_. We ensure that the standard (master) branch builds and works at (nearly) all times:
 ```
